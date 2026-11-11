@@ -91,6 +91,8 @@ namespace TransBrowser
                     return;
                 } 
                 mainForm?.RunJs(content);
+                myIni.WriteValue("Runjs", content);
+                myIni.Save();
 
             }
             catch (Exception ex)

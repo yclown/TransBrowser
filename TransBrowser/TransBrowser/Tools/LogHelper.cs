@@ -46,7 +46,8 @@ namespace TransBrowser.Tools
             StringBuilder sb = new StringBuilder();
 
             // 异常基本信息
-            sb.AppendLine(memo + "Exception Details:");
+            sb.AppendLine("Exception Details:");
+            sb.AppendLine($"Memo: {memo}");
             sb.AppendLine($"Exception Type: {ex.GetType().FullName}");
             sb.AppendLine($"Message: {ex.Message}");
             if (!string.IsNullOrEmpty(ex.Source))
