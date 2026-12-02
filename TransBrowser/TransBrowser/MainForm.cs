@@ -220,7 +220,7 @@ namespace TransBrowser
             RegisterHotKey(this.Handle, (int)GlobalEvent.GoBack, KeyModifiers.Alt|KeyModifiers.Shift , Keys.Z);
             RegisterHotKey(this.Handle, (int)GlobalEvent.ToggleTop, KeyModifiers.Alt | KeyModifiers.Shift, Keys.X);
             RegisterHotKey(this.Handle, (int)GlobalEvent.RunJs, KeyModifiers.Alt | KeyModifiers.Shift, Keys.C);
-            RegisterHotKey(this.Handle, (int)GlobalEvent.RunJs, KeyModifiers.Alt, Keys.Q);
+            RegisterHotKey(this.Handle, (int)GlobalEvent.Close, KeyModifiers.Alt, Keys.Q);
         }
         public void RunJs(string scritpt)
         {
