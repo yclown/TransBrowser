@@ -220,6 +220,7 @@ namespace TransBrowser
             RegisterHotKey(this.Handle, (int)GlobalEvent.GoBack, KeyModifiers.Alt|KeyModifiers.Shift , Keys.Z);
             RegisterHotKey(this.Handle, (int)GlobalEvent.ToggleTop, KeyModifiers.Alt | KeyModifiers.Shift, Keys.X);
             RegisterHotKey(this.Handle, (int)GlobalEvent.RunJs, KeyModifiers.Alt | KeyModifiers.Shift, Keys.C);
+            RegisterHotKey(this.Handle, (int)GlobalEvent.RunJs, KeyModifiers.Alt, Keys.Q);
         }
         public void RunJs(string scritpt)
         {
@@ -231,7 +232,8 @@ namespace TransBrowser
             ToggleTop = 101,
             GoBack = 102,
             GoForward = 103,
-            RunJs = 104
+            RunJs = 104,
+            Close = 105,
         
         }
         private void Deal(MainForm mainForm, int eventId)
@@ -262,6 +264,12 @@ namespace TransBrowser
                 case (int)GlobalEvent.RunJs:
                     RunJs(control.GetJs());
 
+                    break;
+                case (int)GlobalEvent.Close:
+                    mainForm.Close();
+                    System.Environment.Exit(System.Environment.ExitCode);
+                    this.Dispose();
+                    this.Close(); 
                     break;
             }
 
